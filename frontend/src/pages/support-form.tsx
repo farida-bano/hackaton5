@@ -17,6 +17,7 @@ export default function SupportForm() {
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
+  const [ticketId, setTicketId] = useState('')
 
   const channels = [
     { value: 'web', label: 'Web Chat', icon: '💬' },
@@ -55,11 +56,14 @@ export default function SupportForm() {
       })
       console.log('Full Response:', response)
       console.log('Response Data:', response.data)
+      console.log('Ticket ID:', response.data?.ticket_id)
 
       // Success - set submitted to true
+      setTicketId(response.data?.ticket_id || '')
       setSubmitted(true)
-      console.log('Success! Submitted set to true')
+      console.log('✅ Success! Form submitted with ticket:', response.data?.ticket_id)
 
+      // Show success for 5 seconds then reset
       setTimeout(() => {
         console.log('Resetting form...')
         setSubmitted(false)
@@ -74,10 +78,12 @@ export default function SupportForm() {
         })
       }, 5000)
     } catch (err: any) {
-      console.error('Full Error:', err)
+      console.error('❌ Full Error:', err)
       console.error('Error Message:', err.message)
       console.error('Error Response:', err.response)
-      setError(err.response?.data?.detail || err.message || 'Failed to submit form. Please try again.')
+      const errorMsg = err.response?.data?.detail || err.message || 'Failed to submit form. Please try again.'
+      setError(errorMsg)
+      console.error('Error set to:', errorMsg)
     } finally {
       setLoading(false)
     }
@@ -122,6 +128,7 @@ export default function SupportForm() {
               <div>
                 <h3 className="text-green-400 font-semibold mb-1">✅ Request Submitted Successfully!</h3>
                 <p className="text-green-300 text-sm">Thank you for contacting us. We'll get back to you soon.</p>
+                {ticketId && <p className="text-green-300 text-xs mt-2">Ticket ID: <span className="font-mono font-bold">{ticketId}</span></p>}
                 <p className="text-green-300 text-xs mt-2">Redirecting in 5 seconds...</p>
               </div>
             </div>
