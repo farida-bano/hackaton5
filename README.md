@@ -209,9 +209,10 @@ digital-fte-hackathon5/
 ## 🌐 Live Deployment
 
 **Try it now without setup:**
-- **Frontend:** https://frontend-lovat-five-86.vercel.app/
+- **Frontend:** https://hackathon5-navy.vercel.app/
 - **Backend API:** https://fareeda159-q4-hackathon-5.hf.space
 - **API Docs:** https://fareeda159-q4-hackathon-5.hf.space/docs
+- **Vercel Deployment link:** https://hackathon5-navy.vercel.app/
 
 See [DEPLOYMENT_LINKS.md](DEPLOYMENT_LINKS.md) for full deployment details.
 
