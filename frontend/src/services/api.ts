@@ -24,7 +24,7 @@ export const ticketService = {
   list: (skip = 0, limit = 10) => apiClient.get('/api/v1/tickets', { params: { skip, limit } }),
   update: (id: string, data: any) => apiClient.put(`/api/v1/tickets/${id}`, data),
   assign: (id: string, agentId: string) => apiClient.post(`/api/v1/tickets/${id}/assign`, { agent_id: agentId }),
-  resolve: (id: string) => apiClient.post(`/api/v1/tickets/${id}/resolve`),
+  resolve: (id: string) => apiClient.post(`/api/v1/tickets/${id}/resolve`, {}),
 }
 
 export const customerService = {
