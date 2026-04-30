@@ -50,8 +50,11 @@ async def list_tickets(skip: int = Query(0), limit: int = Query(10)):
     """List tickets with pagination"""
     print(f"📊 Fetching tickets: total={len(tickets_db)}, skip={skip}, limit={limit}")
     return {
-        "tickets": tickets_db[skip:skip+limit],
-        "total": len(tickets_db)
+        "status": "success",
+        "data": {
+            "tickets": tickets_db[skip:skip+limit],
+            "total": len(tickets_db)
+        }
     }
 
 @router.put("/{ticket_id}")

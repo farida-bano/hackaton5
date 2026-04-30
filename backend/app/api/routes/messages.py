@@ -42,10 +42,12 @@ async def create_message(message_data: dict):
         print(f"Total messages: {len(messages_db)}")
 
         return {
-            "message_id": message_id,
-            "ticket_id": ticket_id,
             "status": "created",
-            "data": message
+            "data": {
+                "message_id": message_id,
+                "ticket_id": ticket_id,
+                **message
+            }
         }
     except Exception as e:
         print(f"❌ Error creating message: {str(e)}")
@@ -64,8 +66,12 @@ async def list_messages(skip: int = Query(0), limit: int = Query(10)):
     """List messages with pagination"""
     print(f"📊 Fetching messages: total={len(messages_db)}, skip={skip}, limit={limit}")
     return {
-        "messages": messages_db[skip:skip+limit],
-        "total": len(messages_db)
+        "status": "success",
+        "data": {
+            "messages": messages_db[skip:skip+limit],
+            "tickets": messages_db[skip:skip+limit],
+            "total": len(messages_db)
+        }
     }
 
 @router.put("/{message_id}")
