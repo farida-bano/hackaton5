@@ -3,8 +3,20 @@ import Link from 'next/link'
 import { ArrowLeft, BarChart3, Users, MessageSquare, CheckCircle, Clock, AlertCircle, TrendingUp } from 'lucide-react'
 import { ticketService, analyticsService } from '@/services/api'
 
+interface Ticket {
+  id?: string
+  ticket_id?: string
+  customer_name?: string
+  customer_email?: string
+  channel?: string
+  priority?: string
+  status?: string
+  subject?: string
+  description?: string
+}
+
 export default function AdminDashboard() {
-  const [tickets, setTickets] = useState([])
+  const [tickets, setTickets] = useState<Ticket[]>([])
   const [stats, setStats] = useState({
     totalTickets: 0,
     openTickets: 0,
@@ -12,7 +24,7 @@ export default function AdminDashboard() {
     avgResponseTime: '2 min'
   })
   const [loading, setLoading] = useState(true)
-  const [selectedTicket, setSelectedTicket] = useState(null)
+  const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null)
   const [filter, setFilter] = useState('all')
 
   useEffect(() => {
@@ -44,8 +56,10 @@ export default function AdminDashboard() {
   const handleResolveTicket = async () => {
     if (!selectedTicket) return
     try {
-      await ticketService.resolve(selectedTicket.id)
-      console.log('Ticket resolved:', selectedTicket.id)
+      const ticketId = selectedTicket.id || selectedTicket.ticket_id
+      if (!ticketId) return
+      await ticketService.resolve(ticketId)
+      console.log('Ticket resolved:', ticketId)
       setSelectedTicket(null)
       // Reload dashboard data
       await loadDashboardData()
@@ -57,8 +71,10 @@ export default function AdminDashboard() {
   const handleAssignTicket = async () => {
     if (!selectedTicket) return
     try {
-      await ticketService.assign(selectedTicket.id, 'agent-1')
-      console.log('Ticket assigned:', selectedTicket.id)
+      const ticketId = selectedTicket.id || selectedTicket.ticket_id
+      if (!ticketId) return
+      await ticketService.assign(ticketId, 'agent-1')
+      console.log('Ticket assigned:', ticketId)
       setSelectedTicket(null)
       // Reload dashboard data
       await loadDashboardData()
