@@ -45,7 +45,7 @@ async def get_ticket(ticket_id: str):
             return ticket
     raise HTTPException(status_code=404, detail="Ticket not found")
 
-@router.get("/")
+@router.get("")
 async def list_tickets(skip: int = Query(0), limit: int = Query(10)):
     """List tickets with pagination"""
     print(f"📊 Fetching tickets: total={len(tickets_db)}, skip={skip}, limit={limit}")

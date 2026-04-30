@@ -63,7 +63,7 @@ export default function SupportForm() {
       setSubmitted(true)
       console.log('✅ Success! Form submitted with ticket:', response.data?.ticket_id)
 
-      // Show success for 5 seconds then reset
+      // Show success for 10 seconds then reset
       setTimeout(() => {
         console.log('Resetting form...')
         setSubmitted(false)
@@ -76,7 +76,7 @@ export default function SupportForm() {
           message: '',
           priority: 'medium'
         })
-      }, 5000)
+      }, 10000)
     } catch (err: any) {
       console.error('❌ Full Error:', err)
       console.error('Error Message:', err.message)
@@ -123,13 +123,13 @@ export default function SupportForm() {
 
           {/* Success Message */}
           {submitted && (
-            <div className="mb-8 p-6 bg-green-500/10 border border-green-500/50 rounded-xl flex items-start gap-4 animate-pulse">
+            <div className="mb-8 p-6 bg-green-500/10 border border-green-500/50 rounded-xl flex items-start gap-4">
               <CheckCircle className="w-6 h-6 text-green-400 flex-shrink-0 mt-1" />
               <div>
-                <h3 className="text-green-400 font-semibold mb-1">✅ Request Submitted Successfully!</h3>
+                <h3 className="text-green-400 font-semibold mb-1 text-lg">✅ Request Submitted Successfully!</h3>
                 <p className="text-green-300 text-sm">Thank you for contacting us. We'll get back to you soon.</p>
-                {ticketId && <p className="text-green-300 text-xs mt-2">Ticket ID: <span className="font-mono font-bold">{ticketId}</span></p>}
-                <p className="text-green-300 text-xs mt-2">Redirecting in 5 seconds...</p>
+                {ticketId && <p className="text-green-300 text-sm mt-2 font-bold">Your Ticket ID: <span className="font-mono text-base">{ticketId}</span></p>}
+                <p className="text-green-300 text-xs mt-3">Redirecting in 10 seconds...</p>
               </div>
             </div>
           )}

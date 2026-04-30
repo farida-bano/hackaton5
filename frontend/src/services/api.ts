@@ -1,7 +1,7 @@
 // Frontend API client service
 import axios from 'axios'
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://hackathon5-navy.vercel.app/_/backend'
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:7860'
 
 const apiClient = axios.create({
   baseURL: API_URL,
