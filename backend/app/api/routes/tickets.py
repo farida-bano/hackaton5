@@ -12,7 +12,7 @@ from .messages import tickets_db
 
 router = APIRouter(prefix="/api/v1/tickets", tags=["tickets"])
 
-@router.post("/")
+@router.post("")
 async def create_ticket(ticket_data: dict):
     """Create a new ticket"""
     try:

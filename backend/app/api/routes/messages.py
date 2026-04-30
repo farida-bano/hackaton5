@@ -13,7 +13,7 @@ tickets_db = []
 
 router = APIRouter(prefix="/api/v1/messages", tags=["messages"])
 
-@router.post("/")
+@router.post("")
 async def create_message(message_data: dict):
     """Create a new message"""
     try:
